@@ -22,7 +22,7 @@ movie_ranking = []
 
 for article_tag in movie_titles_ranking:
     text = article_tag.getText()
-    match = re.match(r"(\d+)[):.]\s*(.+)", text) #jeden z tytlow nie ma nawiasu, uzyty regex
+    match = re.match(r"(\d+)[):.]\s*(.+)", text) #jeden z tytulow nie ma nawiasu, uzyty regex
     if match:
         movie_ranking.append(int(match.group(1)))
         movie_titles.append(match.group(2))
@@ -34,3 +34,7 @@ dict_ranking = dict(zip(movie_titles, movie_ranking))
 
 dict_ranking = dict(sorted(dict_ranking.items(), key=lambda item: item[1]))
 print(dict_ranking)
+
+with open("movies.txt", mode="w", encoding="utf-8") as file: #write mode
+        for movie, rank in dict_ranking.items(): #iterating over keys and values
+             file.write(f"{rank} {movie}\n")

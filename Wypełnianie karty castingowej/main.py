@@ -1,7 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import re #regex
-URL = "https://form.jotform.com/123Studio/bik"
+URL = "https://form.jotform.com/123Studio/amazon"
 
 # Write your code below this line 👇
 

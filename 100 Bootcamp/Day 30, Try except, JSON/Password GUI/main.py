@@ -40,24 +40,43 @@ def save():
         is_ok = messagebox.askokcancel(title=website, message=f"These are the details entered: \nEmail: {email} "
                                                       f"\nPassword: {password} \nIs it ok to save?")
         if is_ok:
-            with open("data.json", "r") as data_file:
-                #write json -> json.dump()
-                #json.dump(new_data, data_file, indent=4) #new_data to dane, data_file to plik, a indent=4 tylko ładnie formatuje wynik
-                
-                #read old json ->json.load()
-                data = json.load(data_file)
-                #print(type(data)) #make it simp0le dict
-
+            try:
+                with open("data.json", "r") as data_file:
+                    #write json -> json.dump()
+                    #json.dump(new_data, data_file, indent=4) #new_data to dane, data_file to plik, a indent=4 tylko ładnie formatuje wynik   
+                    #read old json ->json.load()
+                    data = json.load(data_file)
+                    #print(type(data)) #make it simp0le dict
+            except FileNotFoundError:
+                    with open("data.json","w") as data_file:
+                            json.dump(new_data,data_file, indent = 4)
+                    
+            else: #if there were no issues
                 #Updating old data with new data
                 data.update(new_data)
-            with open("data.json", "w") as data_file:
-                #SAving updated data
-                json.dump(data, data_file, indent=4)
+                with open("data.json", "w") as data_file:
+                    #SAving updated data
+                    json.dump(data, data_file, indent=4)
+            finally: #at the very end no matter was issue or not
+                    website_entry.delete(0, END)
+                    password_entry.delete(0, END)
 
-                website_entry.delete(0, END)
-                password_entry.delete(0, END)
-
-
+# ---------------------------- FIND PASSWORD ------------------------------- #
+def find_password():
+    website = website_entry.get()
+    try:
+        with open("data.json") as website_entry_data:
+            data = json.load(website_entry_data)
+            print(data)
+    except FileNotFoundError:
+        messagebox.showinfo(title="Error", message="No data file found")
+    else: #if we were successful
+            if website in data:
+                email = data[website]["email"]
+                password = data[website]["password"]
+                messagebox.showinfo(title=website, message=f"Email: {email}\nPassword: {password}")
+            else:
+                 messagebox.showinfo(title="Error",message=f"NO details for {website} exists")
 # ---------------------------- UI SETUP ------------------------------- #
 
 window = Tk()
@@ -87,7 +106,10 @@ email_entry.insert(0, "angela@gmail.com")
 password_entry = Entry(width=21)
 password_entry.grid(row=3, column=1)
 
+
 # Buttons
+search_website_button = Button(text="Search", width=13, command=find_password)
+search_website_button.grid(row=1, column=2)
 generate_password_button = Button(text="Generate Password", command=generate_password)
 generate_password_button.grid(row=3, column=2)
 add_button = Button(text="Add", width=36, command=save)

@@ -4,9 +4,13 @@ app = Flask(__name__) #by providing name Flask will check thaht this is the curr
 
 print(__name__)
 
-@app.route("/")
+@app.route("/") #python decorator, Will trigger this function only if user is trying to access the URL
 def hello_world():
      return "<p>Hello, World!</p>"
+
+@app.route("/bye")
+def say_bye():
+     return "This decorator trigger string if in  URL link is added bye after "/""
 
 if __name__ == "__main__": #po to żeby serwer nie włączał się sam gdy ktoś zaimportuje ten moduł. Serwer wlaczy sie dopiero jak odapli sie bezposrenio ten plik
     app.run()
